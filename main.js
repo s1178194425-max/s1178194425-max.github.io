@@ -40,17 +40,20 @@ papers.forEach((p,i)=>{
 function describeLanguage(){
   document.title=t("史昊阳 Haoyang Shi · 科研主页","Haoyang Shi · Psychology Research","史昊陽 Haoyang Shi · 學術首頁");
   $("#language").value=root.lang;
+  $$(".motif").forEach(img => {
+    img.alt = t(img.dataset.zh, img.dataset.en, img.dataset.hant);
+  });
   $("#language").setAttribute("aria-label",t("选择语言","Select language","選擇語言"));
   $(".cn").textContent=t("史昊阳","史昊阳","史昊陽");
   $(".campus-map img").src=t("./assets/nwnu-map.svg","./assets/nwnu-map-en.svg","./assets/nwnu-map-hant.svg");
-  document.querySelector('meta[name="description"]').content=t("史昊阳，西北师范大学心理学院基础心理学硕士研究生。研究方向：认知控制、时间顺序记忆、生成式 AI 与心理健康。","Haoyang Shi, School of Psychology, Northwest Normal University. Research interests: cognitive control, temporal order memory, generative AI and mental health.","史昊陽，西北師範大學心理學院基礎心理學碩士研究生。研究方向：認知控制、時間順序記憶、生成式 AI 與心理健康。");
+  document.querySelector('meta[name="description"]').content=t("史昊阳，西北师范大学心理学院基础心理学硕士研究生。研究方向：认知控制、计算精神病学、生成式 AI 与心理健康。","Haoyang Shi, School of Psychology, Northwest Normal University. Research interests: cognitive control, computational psychiatry, generative AI and mental health.","史昊陽，西北師範大學心理學院基礎心理學碩士研究生。研究方向：認知控制、計算精神病學、生成式 AI 與心理健康。");
   $("nav").setAttribute("aria-label",t("主导航","Main navigation","主選單"));
   $(".hamburger").setAttribute("aria-label",t("菜单","Menu","選單"));
   $(".paper-links").setAttribute("aria-label",t("论文分类","Paper groups","論文分類"));
   const label=t("复制邮箱","Copy email address","複製電子郵件");
   $(".copy-email").title=label;
   $(".copy-email").setAttribute("aria-label",label);
-  $$("[data-cv]").forEach(a=>a.href=t("./assets/Haoyang-Shi-CV-zh.pdf?v=5","./assets/Haoyang-Shi-CV.pdf?v=6","./assets/Haoyang-Shi-CV-zh-Hant.pdf?v=5"));
+  $$("[data-cv]").forEach(a=>a.href=t("./assets/Haoyang-Shi-CV-zh.pdf?v=7","./assets/Haoyang-Shi-CV.pdf?v=7","./assets/Haoyang-Shi-CV-zh-Hant.pdf?v=7"));
 }
 describeLanguage();
 const links=$$("nav a");
