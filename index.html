@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Haoyang Shi, School of Psychology, Northwest Normal University. Research interests: cognitive control, computational psychiatry, generative AI and mental health.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#101a2b">
   <title>Haoyang Shi · Psychology Research</title>
   <link rel="alternate" hreflang="zh-Hans" href="https://s1178194425-max.github.io/?lang=zh-CN">
   <link rel="alternate" hreflang="zh-Hant" href="https://s1178194425-max.github.io/?lang=zh-Hant">
@@ -17,9 +17,12 @@
     const edition = new URLSearchParams(location.search).get('lang') || '';
     if (/^zh-(hant|tw|hk|mo)/i.test(edition)) document.documentElement.lang = 'zh-Hant';
     else if (/^zh(?:$|-)/i.test(edition)) document.documentElement.lang = 'zh-CN';
-    // Set the preferred colour scheme before the first paint.
+    // Start in dark mode unless the visitor has explicitly chosen light mode.
     try {
-      if (localStorage.getItem('hs-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('hs-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
     } catch {}
   </script>
   <link rel="stylesheet" href="./style.css?v=8">
@@ -84,7 +87,7 @@
           <option value="zh-Hant">繁體中文</option>
         </select>
       </label>
-      <button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <button id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
         <svg class="icon night" aria-hidden="true"><use href="#moon"/></svg>
         <svg class="icon day" aria-hidden="true"><use href="#sun"/></svg>
       </button>
