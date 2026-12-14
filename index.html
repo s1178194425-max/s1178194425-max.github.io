@@ -6,12 +6,21 @@
   <meta name="description" content="史昊阳，西北师范大学心理学院基础心理学硕士研究生。研究认知控制、时间顺序记忆与生成式人工智能使用。Haoyang Shi, School of Psychology, Northwest Normal University.">
   <meta name="theme-color" content="#ffffff">
   <title>史昊阳 Haoyang Shi · 科研主页</title>
+  <link rel="alternate" hreflang="zh-Hans" href="https://s1178194425-max.github.io/?lang=zh-CN">
+  <link rel="alternate" hreflang="zh-Hant" href="https://s1178194425-max.github.io/?lang=zh-Hant">
+  <link rel="alternate" hreflang="en" href="https://s1178194425-max.github.io/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://s1178194425-max.github.io/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/notoserifsc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script>try{if((new URLSearchParams(location.search).get("lang")||localStorage.getItem("hs-language"))==="en")document.documentElement.lang="en"}catch{}</script>
-  <script defer src="./papers.js"></script>
-  <script defer src="./main.js"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script>
+    try {
+      const choice = new URLSearchParams(location.search).get('lang') || localStorage.getItem('hs-language') || 'zh-CN';
+      document.documentElement.lang = /^en/i.test(choice) ? 'en' : /^zh-(?:hant|tw|hk|mo)/i.test(choice) ? 'zh-Hant' : 'zh-CN';
+    } catch {}
+  </script>
+  <script defer src="./papers.js?v=4"></script>
+  <script defer src="./main.js?v=4"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -29,19 +38,25 @@
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2.1-6-2.5-10-1.5v14c4-1 7-.6 10 1.5 3-2.1 6-2.5 10-1.5v-14c-4-1-7-.6-10 1.5Zm0 0v14"/></symbol>
   <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="6"/><path d="m8.5 13.5-1.8 8 5.3-2.7 5.3 2.7-1.8-8"/></symbol>
 </svg>
-<a href="#intro" class="skip"><span lang="zh">跳至正文</span><span lang="en">Skip to content</span></a>
+<a href="#intro" class="skip"><span lang="zh">跳至正文</span><span lang="zh-Hant">跳至正文</span><span lang="en">Skip to content</span></a>
 <header>
   <div class="wrap bar">
     <a href="#intro" class="brand"><img alt="" width="46" height="44" src="./assets/mark.svg">Haoyang Shi</a>
     <nav id="nav" aria-label="主导航">
-      <a href="#intro" aria-current="location"><span lang="zh">个人简介</span><span lang="en">About</span></a>
-      <a href="#research"><span lang="zh">研究方向</span><span lang="en">Research</span></a>
-      <a href="#publications"><span lang="zh">学术论文</span><span lang="en">Publications</span></a>
-      <a href="#education"><span lang="zh">教育经历</span><span lang="en">Education</span></a>
-      <a href="#contact"><span lang="zh">联系我</span><span lang="en">Contact</span></a>
+      <a href="#intro" aria-current="location"><span lang="zh">个人简介</span><span lang="zh-Hant">個人簡介</span><span lang="en">About</span></a>
+      <a href="#research"><span lang="zh">研究方向</span><span lang="zh-Hant">研究方向</span><span lang="en">Research</span></a>
+      <a href="#publications"><span lang="zh">学术论文</span><span lang="zh-Hant">學術論文</span><span lang="en">Publications</span></a>
+      <a href="#education"><span lang="zh">教育经历</span><span lang="zh-Hant">教育經歷</span><span lang="en">Education</span></a>
+      <a href="#contact"><span lang="zh">联系我</span><span lang="zh-Hant">聯絡我</span><span lang="en">Contact</span></a>
     </nav>
     <div class="utilities">
-      <button class="lang" type="button" aria-label="Switch to English"><svg class="icon"><use href="#globe"/></svg><span lang="zh">EN</span><span lang="en">中文</span></button>
+      <label class="lang"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+        <select id="language" aria-label="选择语言">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="en">English</option>
+        </select>
+      </label>
       <button class="hamburger" type="button" aria-controls="nav" aria-expanded="false" aria-label="菜单"><svg class="icon"><use href="#menu"/></svg></button>
     </div>
   </div>
@@ -53,49 +68,49 @@
         <h1><span class="cn">史昊阳</span><span class="latin">Haoyang Shi</span></h1>
         <div class="role">
           <svg class="icon"><use href="#school"/></svg>
-          <span lang="zh">西北师范大学心理学院<i></i>基础心理学硕士研究生</span>
+          <span lang="zh">西北师范大学心理学院<i></i>基础心理学硕士研究生</span><span lang="zh-Hant">西北師範大學心理學院<i></i>基礎心理學碩士研究生</span>
           <span lang="en">Master’s student in Basic Psychology<br>School of Psychology, Northwest Normal University</span>
         </div>
-        <p lang="zh">我结合行为实验、计算建模与脑成像，研究人们如何排除干扰、记住事件的先后顺序。我也关注大学生使用生成式 AI 的方式与抑郁、焦虑的关系。</p>
+        <p lang="zh">我结合行为实验、计算建模与脑成像，研究人们如何排除干扰、记住事件的先后顺序。我也关注大学生使用生成式 AI 的方式与抑郁、焦虑的关系。</p><p lang="zh-Hant">我結合行為實驗、計算建模與腦造影，研究人們如何排除干擾、記住事件的先後順序。我也關注大學生使用生成式 AI 的方式與憂鬱、焦慮的關係。</p>
         <p lang="en">I use behavioural experiments, computational models and brain imaging to study how people filter out distractions and remember the order of events. I also examine links between generative AI use and mental health in university students.</p>
         <div class="actions">
-          <a class="btn primary" download href="./assets/Haoyang-Shi-CV-zh.pdf" data-cv><svg class="icon"><use href="#download"/></svg><span lang="zh">下载简历</span><span lang="en">Download CV</span></a>
-          <a class="btn secondary" href="mailto:s1178194425@gmail.com"><svg class="icon"><use href="#mail"/></svg><span lang="zh">联系我</span><span lang="en">Email me</span></a>
+          <a class="btn primary" download href="./assets/Haoyang-Shi-CV-zh.pdf" data-cv><svg class="icon"><use href="#download"/></svg><span lang="zh">下载简历</span><span lang="zh-Hant">下載履歷</span><span lang="en">Download CV</span></a>
+          <a class="btn secondary" href="mailto:s1178194425@gmail.com"><svg class="icon"><use href="#mail"/></svg><span lang="zh">联系我</span><span lang="zh-Hant">聯絡我</span><span lang="en">Email me</span></a>
         </div>
       </div>
       <div class="visual" aria-hidden="true"><img alt="" width="1536" height="1024" src="./assets/brain.jpg" fetchpriority="high"></div>
     </div>
   </section>
   <section class="wrap section" id="research">
-    <div class="section-title"><h2><span lang="zh">研究方向</span><span lang="en">Research interests</span></h2><span lang="zh" class="translation">Research Interests</span></div>
+    <div class="section-title"><h2><span lang="zh">研究方向</span><span lang="zh-Hant">研究方向</span><span lang="en">Research interests</span></h2><span lang="zh" class="translation">Research Interests</span><span lang="zh-Hant" class="translation">Research Interests</span></div>
     <div class="areas">
       <article class="topic control">
         <img class="motif" src="./assets/control.svg" width="148" height="102" alt="">
-        <h3><span lang="zh">认知控制</span><span lang="en">Cognitive control</span></h3>
-        <p lang="zh">人们如何忽略无关信息、抑制冲动反应？我比较不同语言背景和临床群体在这些过程中的差异。</p>
+        <h3><span lang="zh">认知控制</span><span lang="zh-Hant">認知控制</span><span lang="en">Cognitive control</span></h3>
+        <p lang="zh">人们如何忽略无关信息、抑制冲动反应？我比较不同语言背景和临床群体在这些过程中的差异。</p><p lang="zh-Hant">人們如何忽略無關資訊、抑制衝動反應？我比較不同語言背景和臨床族群在這些過程中的差異。</p>
         <p lang="en">How do people ignore distractions or stop an automatic response? I compare these processes across language backgrounds and clinical groups.</p>
-        <details><summary><span lang="zh">研究方法</span><span lang="en">Methods</span></summary>
-          <p lang="zh">用言语和空间 Stroop 任务测量干扰抑制，用 Go/No-Go 任务测量反应抑制。通过分层漂移扩散模型联合分析反应时与正确率。</p>
+        <details><summary><span lang="zh">研究方法</span><span lang="zh-Hant">研究方法</span><span lang="en">Methods</span></summary>
+          <p lang="zh">用言语和空间 Stroop 任务测量干扰抑制，用 Go/No-Go 任务测量反应抑制。通过分层漂移扩散模型联合分析反应时与正确率。</p><p lang="zh-Hant">用言語和空間 Stroop 作業測量干擾抑制，用 Go/No-Go 作業測量反應抑制。通過分層漂移擴散模型聯合分析反應時與正確率。</p>
           <p lang="en">I use verbal and spatial Stroop tasks to assess interference suppression and Go/No-Go tasks to assess response inhibition. I fit hierarchical drift-diffusion models to response times and accuracy.</p>
         </details>
       </article>
       <article class="topic memory">
         <img class="motif" src="./assets/memory.svg" width="148" height="102" alt="">
-        <h3><span lang="zh">时间顺序记忆</span><span lang="en">Temporal order memory</span></h3>
-        <p lang="zh">回想两件经历时，我们怎么判断哪一件发生得更早？我的硕士论文关注精神分裂症患者如何作出这一判断。</p>
+        <h3><span lang="zh">时间顺序记忆</span><span lang="zh-Hant">時間順序記憶</span><span lang="en">Temporal order memory</span></h3>
+        <p lang="zh">回想两件经历时，我们怎么判断哪一件发生得更早？我的硕士论文关注精神分裂症患者如何作出这一判断。</p><p lang="zh-Hant">回想兩件經歷時，我們怎麼判斷哪一件發生得更早？我的碩士論文關注精神分裂症患者如何作出這一判斷。</p>
         <p lang="en">When recalling two events, how do we decide which came first? My master’s thesis examines this judgement in people with schizophrenia.</p>
-        <details><summary><span lang="zh">研究方法</span><span lang="en">Methods</span></summary>
-          <p lang="zh">这项研究正在进行中。我结合行为任务、功能性近红外光谱技术（fNIRS）和漂移扩散模型，考察顺序判断中的决策过程与脑活动。</p>
+        <details><summary><span lang="zh">研究方法</span><span lang="zh-Hant">研究方法</span><span lang="en">Methods</span></summary>
+          <p lang="zh">这项研究正在进行中。我结合行为任务、功能性近红外光谱技术（fNIRS）和漂移扩散模型，考察顺序判断中的决策过程与脑活动。</p><p lang="zh-Hant">這項研究正在進行中。我結合行為作業、功能性近紅外光譜技術（fNIRS）和漂移擴散模型，考察順序判斷中的決策過程與腦活動。</p>
           <p lang="en">In this ongoing project, I combine behavioural tasks, functional near-infrared spectroscopy (fNIRS) and drift-diffusion modelling to study decision processes and brain activity during order judgements.</p>
         </details>
       </article>
       <article class="topic ai">
         <img class="motif" src="./assets/ai.svg" width="148" height="102" alt="">
-        <h3><span lang="zh">生成式 AI 与心理健康</span><span lang="en">Generative AI &amp; mental health</span></h3>
-        <p lang="zh">大学生使用生成式 AI 的方式有哪些不同？不同使用模式下，抑郁和焦虑症状的程度有何差异？</p>
+        <h3><span lang="zh">生成式 AI 与心理健康</span><span lang="zh-Hant">生成式 AI 與心理健康</span><span lang="en">Generative AI &amp; mental health</span></h3>
+        <p lang="zh">大学生使用生成式 AI 的方式有哪些不同？不同使用模式下，抑郁和焦虑症状的程度有何差异？</p><p lang="zh-Hant">大學生使用生成式 AI 的方式有哪些不同？不同使用模式下，憂鬱和焦慮症狀的程度有何差異？</p>
         <p lang="en">How do university students differ in the ways they use generative AI? How do symptoms of depression and anxiety vary across these patterns?</p>
-        <details><summary><span lang="zh">研究方法</span><span lang="en">Methods</span></summary>
-          <p lang="zh">用潜在剖面分析识别使用模式，比较各组的抑郁和焦虑得分。用嵌套交叉验证评估随机森林分类器，并用 SHAP 解释各变量对分类的贡献。</p>
+        <details><summary><span lang="zh">研究方法</span><span lang="zh-Hant">研究方法</span><span lang="en">Methods</span></summary>
+          <p lang="zh">用潜在剖面分析识别使用模式，比较各组的抑郁和焦虑得分。用嵌套交叉验证评估随机森林分类器，并用 SHAP 解释各变量对分类的贡献。</p><p lang="zh-Hant">用潛在剖面分析識別使用模式，比較各組的憂鬱和焦慮得分。用巢狀交叉驗證評估隨機森林分類器，並用 SHAP 解釋各變項對分類的貢獻。</p>
           <p lang="en">I identify patterns of use with latent profile analysis and compare symptom scores across profiles. I evaluate random forests using nested cross-validation and interpret individual predictors with SHAP.</p>
         </details>
       </article>
@@ -104,40 +119,54 @@
   <section class="section papers" id="publications">
     <div class="wrap">
       <div class="pub-head">
-        <div class="section-title"><h2><span lang="zh">学术论文</span><span lang="en">Publications</span></h2><span lang="zh" class="translation">Publications</span></div>
-        <div class="filters" role="group" aria-label="按发表状态筛选">
-          <button data-filter="all" aria-pressed="true"><span lang="zh">全部</span><span lang="en">All</span></button>
-          <button data-filter="published" aria-pressed="false"><span lang="zh">已发表</span><span lang="en">Published</span></button>
-          <button data-filter="accepted" aria-pressed="false"><span lang="zh">已接收</span><span lang="en">Accepted</span></button>
+        <div class="section-title"><h2><span lang="zh">学术论文</span><span lang="zh-Hant">學術論文</span><span lang="en">Publications</span></h2><span lang="zh" class="translation">Publications</span><span lang="zh-Hant" class="translation">Publications</span></div>
+        <div class="paper-links" role="group" aria-label="论文分类">
+          <a href="#submitted"><span lang="zh">在投论文</span><span lang="zh-Hant">在投論文</span><span lang="en">Submitted manuscripts</span></a>
+          <a href="#published"><span lang="zh">发表论文</span><span lang="zh-Hant">發表論文</span><span lang="en">Published papers</span></a>
+          <a href="#collaborative"><span lang="zh">合作论文</span><span lang="zh-Hant">合作論文</span><span lang="en">Collaborative papers</span></a>
         </div>
       </div>
-      <div id="paper-list"></div>
+      <div id="paper-list">
+        <section class="paper-group" id="submitted" aria-labelledby="submitted-heading">
+          <h3 id="submitted-heading"><span lang="zh">在投论文</span><span lang="zh-Hant">在投論文</span><span lang="en">Submitted manuscripts</span></h3>
+          <p class="empty-submissions"><span lang="zh">暂无公开条目</span><span lang="zh-Hant">暫無公開項目</span><span lang="en">No submissions listed.</span></p>
+          <div class="entries"></div>
+        </section>
+        <section class="paper-group" id="published" aria-labelledby="published-heading">
+          <h3 id="published-heading"><span lang="zh">发表论文</span><span lang="zh-Hant">發表論文</span><span lang="en">Published papers</span></h3>
+          <div class="entries"></div>
+        </section>
+        <section class="paper-group" id="collaborative" aria-labelledby="collaborative-heading">
+          <h3 id="collaborative-heading"><span lang="zh">合作论文</span><span lang="zh-Hant">合作論文</span><span lang="en">Collaborative papers</span></h3>
+          <div class="entries"></div>
+        </section>
+      </div>
       <noscript><a href="./assets/Haoyang-Shi-CV-zh.pdf">查看论文清单 · Publications (PDF)</a></noscript>
     </div>
   </section>
   <section class="wrap section background" id="education">
     <div>
-      <div class="section-title"><h2><span lang="zh">教育经历</span><span lang="en">Education</span></h2><span lang="zh" class="translation">Education</span></div>
+      <div class="section-title"><h2><span lang="zh">教育经历</span><span lang="zh-Hant">教育經歷</span><span lang="en">Education</span></h2><span lang="zh" class="translation">Education</span><span lang="zh-Hant" class="translation">Education</span></div>
       <ol class="timeline">
         <li>
-          <div class="dates"><span lang="zh">2024.09 – 2027.06（预计）</span><span lang="en">Sep 2024 – Jun 2027 (expected)</span></div>
-          <h3><span lang="zh">西北师范大学</span><span lang="en">Northwest Normal University</span></h3>
-          <p lang="zh">心理学院 · 基础心理学硕士研究生<br>研究方向为认知神经心理学，导师为马小凤教授。</p>
+          <div class="dates"><span lang="zh">2024.09 – 2027.06（预计）</span><span lang="zh-Hant">2024.09 – 2027.06（預計）</span><span lang="en">Sep 2024 – Jun 2027 (expected)</span></div>
+          <h3><span lang="zh">西北师范大学</span><span lang="zh-Hant">西北師範大學</span><span lang="en">Northwest Normal University</span></h3>
+          <p lang="zh">心理学院 · 基础心理学硕士研究生<br>研究方向为认知神经心理学，导师为马小凤教授。</p><p lang="zh-Hant">心理學院 · 基礎心理學碩士研究生<br>研究方向為認知神經心理學，導師為馬小鳳教授。</p>
           <p lang="en">Master of Education in Basic Psychology, School of Psychology<br>Cognitive neuropsychology, supervised by Prof. Xiaofeng Ma</p>
         </li>
         <li>
-          <div class="dates"><span lang="zh">2020.09 – 2024.06</span><span lang="en">Sep 2020 – Jun 2024</span></div>
-          <h3><span lang="zh">上海商学院</span><span lang="en">Shanghai Business School</span></h3>
-          <p lang="zh">会计学专业 · 管理学学士</p>
+          <div class="dates"><span lang="zh">2020.09 – 2024.06</span><span lang="zh-Hant">2020.09 – 2024.06</span><span lang="en">Sep 2020 – Jun 2024</span></div>
+          <h3><span lang="zh">上海商学院</span><span lang="zh-Hant">上海商學院</span><span lang="en">Shanghai Business School</span></h3>
+          <p lang="zh">会计学专业 · 管理学学士</p><p lang="zh-Hant">會計學專業 · 管理學學士</p>
           <p lang="en">Bachelor of Management in Accounting</p>
         </li>
       </ol>
     </div>
     <div class="awards">
-      <div class="section-title"><h2><span lang="zh">荣誉奖励</span><span lang="en">Honours &amp; awards</span></h2><span lang="zh" class="translation">Honours &amp; Awards</span></div>
+      <div class="section-title"><h2><span lang="zh">荣誉奖励</span><span lang="zh-Hant">榮譽獎勵</span><span lang="en">Honours &amp; awards</span></h2><span lang="zh" class="translation">Honours &amp; Awards</span><span lang="zh-Hant" class="translation">Honours &amp; Awards</span></div>
       <ul>
-        <li><svg class="icon"><use href="#award"/></svg><span lang="zh">硕士研究生国家奖学金</span><span lang="en">National Scholarship for Postgraduate Students</span><time>2026</time></li>
-        <li><svg class="icon"><use href="#award"/></svg><span lang="zh">学术科研奖</span><span lang="en">Academic Research Award</span><time>2026</time></li>
+        <li><svg class="icon"><use href="#award"/></svg><span lang="zh">硕士研究生国家奖学金</span><span lang="zh-Hant">碩士研究生國家獎學金</span><span lang="en">National Scholarship for Postgraduate Students</span><time>2026</time></li>
+        <li><svg class="icon"><use href="#award"/></svg><span lang="zh">学术科研奖</span><span lang="zh-Hant">學術科研獎</span><span lang="en">Academic Research Award</span><time>2026</time></li>
       </ul>
     </div>
   </section>
@@ -146,35 +175,35 @@
      <div class="profile">
       <img class="portrait" width="124" height="124" src="./assets/haoyang-shi.jpg" alt="史昊阳 · Haoyang Shi" loading="lazy">
       <div>
-        <h2><span lang="zh">联系我</span><span lang="en">Get in touch</span></h2>
-        <p lang="zh">欢迎通过邮件交流研究想法或讨论合作。</p>
+        <h2><span lang="zh">联系我</span><span lang="zh-Hant">聯絡我</span><span lang="en">Get in touch</span></h2>
+        <p lang="zh">欢迎通过邮件交流研究想法或讨论合作。</p><p lang="zh-Hant">歡迎通過電子郵件交流研究想法或討論合作。</p>
         <p lang="en">I welcome questions about my work and ideas for collaboration.</p>
         <div class="address">
           <a href="mailto:s1178194425@gmail.com"><svg class="icon"><use href="#mail"/></svg>s1178194425@gmail.com</a>
           <button class="copy-email" aria-label="复制邮箱" title="复制邮箱"><svg class="icon"><use href="#copy"/></svg></button>
         </div>
-        <p class="campus-address"><svg class="icon"><use href="#pin"/></svg><span lang="zh">西北师范大学心理学院<br>甘肃省兰州市安宁区安宁东路 967 号</span><span lang="en">School of Psychology, Northwest Normal University<br>967 Anning East Road, Lanzhou, Gansu, China</span></p>
+        <p class="campus-address"><svg class="icon"><use href="#pin"/></svg><span lang="zh">西北师范大学心理学院<br>甘肃省兰州市安宁区安宁东路 967 号</span><span lang="zh-Hant">西北師範大學心理學院<br>甘肅省蘭州市安寧區安寧東路 967 號</span><span lang="en">School of Psychology, Northwest Normal University<br>967 Anning East Road, Lanzhou, Gansu, China</span></p>
       </div>
      </div>
      <div class="map-area">
        <a class="campus-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E5%8C%97%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%20%E5%85%B0%E5%B7%9E%E5%B8%82%E5%AE%89%E5%AE%81%E5%8C%BA%E5%AE%89%E5%AE%81%E4%B8%9C%E8%B7%AF967%E5%8F%B7" target="_blank" rel="noopener noreferrer">
          <img src="./assets/nwnu-map.svg" width="500" height="248" loading="lazy" alt="">
-         <span class="campus-label"><span lang="zh">西北师范大学</span><span lang="en">Northwest Normal University</span></span>
+         <span class="campus-label"><span lang="zh">西北师范大学</span><span lang="zh-Hant">西北師範大學</span><span lang="en">Northwest Normal University</span></span>
          <svg class="icon campus-pin"><use href="#pin"/></svg>
-         <span class="maps-button"><svg class="icon"><use href="#globe"/></svg><span lang="zh">在 Google 地图中查看</span><span lang="en">Open in Google Maps</span></span>
+         <span class="maps-button"><svg class="icon"><use href="#globe"/></svg><span lang="zh">在 Google 地图中查看</span><span lang="zh-Hant">在 Google 地圖中查看</span><span lang="en">Open in Google Maps</span></span>
        </a>
        <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
      </div>
     </div>
   </section>
 </main>
-<footer class="wrap"><span>© 2026 Haoyang Shi</span><span lang="zh">中国 · 兰州</span><span lang="en">Lanzhou, China</span></footer>
+<footer class="wrap"><span>© 2026 Haoyang Shi</span><span lang="zh">中国 · 兰州</span><span lang="zh-Hant">中國 · 蘭州</span><span lang="en">Lanzhou, China</span></footer>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <dialog id="figure-view" aria-labelledby="figure-name" aria-describedby="figure-info">
-  <div class="fig-top"><strong id="figure-name"></strong><form method="dialog"><button class="dismiss" aria-label="关闭 / Close"><svg class="icon"><use href="#close"/></svg></button></form></div>
+  <div class="fig-top"><strong id="figure-name"></strong><form method="dialog"><button class="dismiss" aria-label="关闭 / 關閉 / Close"><svg class="icon"><use href="#close"/></svg></button></form></div>
   <div class="figure-canvas"><button id="zoom-figure"><img id="large-figure" alt=""></button></div>
   <div class="fig-bottom"><div><p id="figure-info"></p><p id="figure-source"></p></div><button id="scale-control" type="button"></button></div>
 </dialog>
-<dialog id="manual-copy"><form method="dialog"><button aria-label="关闭 / Close"><svg class="icon"><use href="#close"/></svg></button></form><p lang="zh">请选中并复制下方内容</p><p lang="en">Select and copy the text below</p><textarea readonly aria-label="复制内容 / Text to copy"></textarea></dialog>
+<dialog id="manual-copy"><form method="dialog"><button aria-label="关闭 / 關閉 / Close"><svg class="icon"><use href="#close"/></svg></button></form><p lang="zh">请选中并复制下方内容</p><p lang="zh-Hant">請選中並複製下方內容</p><p lang="en">Select and copy the text below</p><textarea readonly aria-label="复制内容 / 複製內容 / Text to copy"></textarea></dialog>
 </body>
 </html>

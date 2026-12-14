@@ -2,9 +2,9 @@
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const root = document.documentElement;
-const t = (zh,en) => root.lang === 'en' ? en : zh;
+const t = (zh,en,hant=zh) => root.lang === 'en' ? en : root.lang === 'zh-Hant' ? hant : zh;
 const svg = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
-const textPair = (zh,en) => `<span lang="zh">${zh}</span><span lang="en">${en}</span>`;
+const localized = (zh,en,hant=zh) => `<span lang="zh">${zh}</span><span lang="zh-Hant">${hant}</span><span lang="en">${en}</span>`;
 const email="s1178194425@gmail.com";
 function citation(p) {
   return `${p.authors} (${p.year}). ${p.title}. ${p.journal}${p.issue}.${p.doi ? " https://doi.org/"+p.doi : ""}`;
@@ -12,39 +12,47 @@ function citation(p) {
 function paperMarkup(p,i) {
   const link = p.doi && `https://doi.org/${p.doi}`;
   const title=link ? `<a href="${link}" rel="noopener noreferrer" target="_blank">${p.title}</a>` : p.title;
-  const status=p.accepted?textPair("已接收","Accepted"):"";
-  const date=p.accepted?`<time datetime="${p.accepted}">${textPair("2026.12.04","4 Dec 2026")}</time>`:`<time datetime="${p.year}">${p.year}</time>`;
+  const status=p.accepted?localized("已接收","Accepted","已接收"):"";
+  const date=p.accepted?`<time datetime="${p.accepted}">${localized("2026.12.04","4 Dec 2026")}</time>`:`<time datetime="${p.year}">${p.year}</time>`;
   const label = p.code+" · ";
   const figureLink = "./assets/figures/"+p.code+"-"+p.figure+".jpeg";
   return `<article class="paper" id="paper-${p.code.toLowerCase()}" data-status="${p.accepted?"accepted":"published"}">
     <button class="paper-figure" data-figure="${i}" aria-haspopup="dialog">
       <span class="thumb"><img src="${figureLink}" loading="lazy" alt=""><span class="magnify">${svg("zoom")}</span></span>
-      <span class="fig-label">${label}${textPair("图 "+p.figure,"Fig. "+p.figure)}<span class="sr">${textPair("，放大查看"+p.captionZh,", enlarge "+p.captionEn)}</span></span>
+      <span class="fig-label">${label}${localized("图 "+p.figure,"Fig. "+p.figure,"圖 "+p.figure)}<span class="sr">${localized("，放大查看"+p.captionZh,", enlarge "+p.captionEn,"，放大查看"+p.captionHant)}</span></span>
     </button>
     <div class="paper-content">
-      <div class="paper-meta">${date}${status}${p.equal ? textPair("共同第一作者","Co-first author") : ""}</div>
-      <h3>${title}</h3>
+      <div class="paper-meta">${date}${status}${p.equal ? localized("共同第一作者","Co-first author","共同第一作者") : ""}</div>
+      <h4>${title}</h4>
       <p class="authors">${p.authors.replace("Shi, H.","<strong>Shi, H.</strong>")}</p>
       <p class="journal"><em>${p.journal}</em>${p.issue}</p>
       <div class="paper-actions">
         ${link?`<a href="${link}" rel="noopener noreferrer" target="_blank">${svg("link")}DOI</a>`:""}
-        <button data-role="${i}" class="paper-action" aria-expanded="false" aria-controls="contribution-${i}">${svg("book")}${textPair("我的贡献","My role")}</button>
-        <button data-copy="${i}">${svg("copy")}${textPair("复制引用","Copy citation")}</button>
+        <button data-role="${i}" class="paper-action" aria-expanded="false" aria-controls="contribution-${i}">${svg("book")}${localized("我的贡献","My role","我的貢獻")}</button>
+        <button data-copy="${i}">${svg("copy")}${localized("复制引用","Copy citation","複製引用")}</button>
       </div>
-      <div class="contribution" id="contribution-${i}" hidden>${textPair(p.zh,p.en)}</div>
+      <div class="contribution" id="contribution-${i}" hidden>${localized(p.zh,p.en,p.hant)}</div>
     </div></article>`;
 }
-$("#paper-list").innerHTML=papers.map(paperMarkup).join("");
+papers.forEach((p,i)=>{
+  const group = document.getElementById(p.group);
+  group.querySelector(".entries").insertAdjacentHTML("beforeend",paperMarkup(p,i));
+  group.querySelector(".empty-submissions")?.remove();
+});
 function describeLanguage(){
-  document.title=t("史昊阳 Haoyang Shi · 科研主页","Haoyang Shi · Psychology Research");
-  $(".lang").setAttribute("aria-label",t("Switch to English","切换为中文"));
-  $("nav").setAttribute("aria-label",t("主导航","Main navigation"));
-  $(".hamburger").setAttribute("aria-label",t("菜单","Menu"));
-  $(".filters").setAttribute("aria-label",t("按发表状态筛选","Filter by publication status"));
-  const label=t("复制邮箱","Copy email address");
+  document.title=t("史昊阳 Haoyang Shi · 科研主页","Haoyang Shi · Psychology Research","史昊陽 Haoyang Shi · 學術首頁");
+  $("#language").value=root.lang;
+  $("#language").setAttribute("aria-label",t("选择语言","Select language","選擇語言"));
+  $(".cn").textContent=t("史昊阳","史昊阳","史昊陽");
+  $(".campus-map img").src=t("./assets/nwnu-map.svg","./assets/nwnu-map-en.svg","./assets/nwnu-map-hant.svg");
+  document.querySelector('meta[name="description"]').content=t("史昊阳，西北师范大学心理学院基础心理学硕士研究生。研究认知控制、时间顺序记忆与生成式人工智能使用。","Haoyang Shi, School of Psychology, Northwest Normal University. Research on cognitive control, temporal order memory and generative AI use.","史昊陽，西北師範大學心理學院基礎心理學碩士研究生。研究認知控制、時間順序記憶與生成式人工智慧使用。");
+  $("nav").setAttribute("aria-label",t("主导航","Main navigation","主選單"));
+  $(".hamburger").setAttribute("aria-label",t("菜单","Menu","選單"));
+  $(".paper-links").setAttribute("aria-label",t("论文分类","Paper groups","論文分類"));
+  const label=t("复制邮箱","Copy email address","複製電子郵件");
   $(".copy-email").title=label;
   $(".copy-email").setAttribute("aria-label",label);
-  $$("[data-cv]").forEach(a=>a.href=t("./assets/Haoyang-Shi-CV-zh.pdf","./assets/Haoyang-Shi-CV.pdf"));
+  $$("[data-cv]").forEach(a=>a.href=t("./assets/Haoyang-Shi-CV-zh.pdf","./assets/Haoyang-Shi-CV.pdf","./assets/Haoyang-Shi-CV-zh-Hant.pdf"));
 }
 describeLanguage();
 const links=$$("nav a");
@@ -76,25 +84,22 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape" && $("nav").classList.contains("open")){toggleMenu();$(".hamburger").focus();}
 });
-$(".lang").onclick=()=>{
-  const current=sections[highlight()];
+$("#language").onchange=()=>{
+  const section=sections[highlight()];
+  const current=section.id==="publications" ?
+    [...$$(".paper-group,.paper")].reverse().find(el=>el.getBoundingClientRect().top<=$("header").offsetHeight+72) || section : section;
   const top=current.getBoundingClientRect().top;
-  root.lang=t("en","zh-CN");
+  root.lang=$("#language").value;
   describeLanguage();
   try {
     const url=new URL(location.href);
-    url.searchParams.set("lang",t("zh","en"));
+    url.searchParams.set("lang",root.lang);
     history.replaceState(null,"",url);
   } catch {}
   try {localStorage.setItem("hs-language",root.lang);}catch {}
   if(current.id!=="intro") window.scrollBy({top:current.getBoundingClientRect().top-top,behavior:"instant"});
   highlight();
 };
-$$("[data-filter]").forEach(b=>b.onclick=()=>{
-  $$("[data-filter]").forEach(f=>f.setAttribute("aria-pressed",String(f===b)));
-  $$(".paper").forEach(a=>a.hidden=b.dataset.filter!=="all"&&b.dataset.filter!==a.dataset.status);
-  highlight();
-});
 $$("[data-role]").forEach(b=>b.onclick=()=>{
   const el=$("#"+b.getAttribute("aria-controls"));
   b.setAttribute("aria-expanded",String(el.hidden));
@@ -121,8 +126,8 @@ async function copy(text,notice){
   clearTimeout(timer);
   timer=setTimeout(()=>$("#notice").classList.remove("on"),2000);
 }
-$$("[data-copy]").forEach(b=>b.onclick=()=>copy(citation(papers[b.dataset.copy]),t("已复制论文引用","Citation copied")));
-$(".copy-email").onclick=()=>copy(email,t("已复制邮箱地址","Email address copied"));
+$$("[data-copy]").forEach(b=>b.onclick=()=>copy(citation(papers[b.dataset.copy]),t("已复制论文引用","Citation copied","已複製論文引用")));
+$(".copy-email").onclick=()=>copy(email,t("已复制邮箱地址","Email address copied","已複製電子郵件地址"));
 window.addEventListener("scroll",highlight,{passive:true});
 window.addEventListener("resize",()=>{if(innerWidth>840) toggleMenu();highlight();});
 window.addEventListener("hashchange",highlight);
@@ -133,7 +138,7 @@ const viewer = $("#figure-view");
 const canvas = $(".figure-canvas");
 const large = $("#large-figure");
 function resizeFigure(zoomed){
-  const action=zoomed?t("还原","Fit"):t("放大","Zoom in");
+  const action=zoomed?t("还原","Fit","還原"):t("放大","Zoom in","放大");
   $("#scale-control").textContent=action;
   $("#zoom-figure").setAttribute("aria-label",action);
   canvas.classList.toggle("zoomed",zoomed);
@@ -146,15 +151,15 @@ $("#zoom-figure").onclick=toggleZoom;
 $("#scale-control").onclick=toggleZoom;
 $$("[data-figure]").forEach(btn=>btn.onclick=()=>{
   const p=papers[btn.dataset.figure];
-  const desc=t(p.captionZh,p.captionEn);
-  $("#figure-name").textContent=p.code+" · "+t("图 ","Figure ")+p.figure;
+  const desc=t(p.captionZh,p.captionEn,p.captionHant);
+  $("#figure-name").textContent=p.code+" · "+t("图 ","Figure ","圖 ")+p.figure;
   large.alt=desc;
   large.src=btn.querySelector("img").src;
   $("#figure-info").textContent=desc;
   const source=$("#figure-source");
   source.textContent=p.journal+" · ";
   if(p.accepted){
-    source.append(t("接收稿，2026 年 12 月 4 日接收","Accepted manuscript, 4 December 2026"));
+    source.append(t("接收稿，2026 年 12 月 4 日接收","Accepted manuscript, 4 December 2026","接收稿，2026 年 12 月 4 日接收"));
   }else{
     const doi=document.createElement("a");
     doi.href="https://doi.org/"+p.doi;
