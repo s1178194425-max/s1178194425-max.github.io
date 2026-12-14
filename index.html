@@ -1,36 +1,64 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="史昊阳，西北师范大学心理学院基础心理学硕士研究生。研究方向：认知控制、计算精神病学、生成式 AI 与心理健康。Haoyang Shi, School of Psychology, Northwest Normal University.">
+  <meta name="description" content="Haoyang Shi, School of Psychology, Northwest Normal University. Research interests: cognitive control, computational psychiatry, generative AI and mental health.">
   <meta name="theme-color" content="#ffffff">
-  <title>史昊阳 Haoyang Shi · 科研主页</title>
+  <title>Haoyang Shi · Psychology Research</title>
   <link rel="alternate" hreflang="zh-Hans" href="https://s1178194425-max.github.io/?lang=zh-CN">
   <link rel="alternate" hreflang="zh-Hant" href="https://s1178194425-max.github.io/?lang=zh-Hant">
   <link rel="alternate" hreflang="en" href="https://s1178194425-max.github.io/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://s1178194425-max.github.io/">
   <link rel="icon" href="./assets/mark.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="./assets/notoserifsc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=7">
   <script>
+    // Use English for the canonical URL and honour explicit links to Chinese editions.
+    const edition = new URLSearchParams(location.search).get('lang') || '';
+    if (/^zh-(hant|tw|hk|mo)/i.test(edition)) document.documentElement.lang = 'zh-Hant';
+    else if (/^zh(?:$|-)/i.test(edition)) document.documentElement.lang = 'zh-CN';
+    // Set the preferred colour scheme before the first paint.
     try {
-      const choice = new URLSearchParams(location.search).get('lang') || localStorage.getItem('hs-language') || 'zh-CN';
-      document.documentElement.lang = /^en/i.test(choice) ? 'en' : /^zh-(?:hant|tw|hk|mo)/i.test(choice) ? 'zh-Hant' : 'zh-CN';
+      if (localStorage.getItem('hs-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
+  <link rel="stylesheet" href="./style.css?v=8">
   <script defer src="./papers.js?v=5"></script>
-  <script defer src="./main.js?v=7"></script>
+  <script defer src="./main.js?v=8"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clip the paper artwork to its silhouette on dark surfaces. Coordinates follow each original canvas. -->
+  <defs>
+    <clipPath id="brain-outline" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.00065104167 .0009765625)" d="
+        M179 554 Q144 475 211 378 Q229 325 270 291 Q320 216 355 204
+        Q392 157 471 140 Q528 77 653 69 L694 70 Q747 29 864 60
+        Q976 59 1045 136 C1112 139 1152 202 1184 230 Q1222 260 1236 321
+        Q1265 353 1286 387 Q1330 437 1330 497 Q1360 565 1327 620
+        Q1311 727 1227 716 Q1231 756 1209 776 Q1179 843 1111 868
+        Q1017 930 917 864 L926 943 Q926 955 906 955 Q875 960 846 955
+        Q842 954 838 943 Q810 854 781 834 Q733 833 704 801
+        C574 876 405 828 409 710 Q391 706 378 692 C267 715 174 646 179 554Z"/>
+    </clipPath>
+    <clipPath id="stroop-outline" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.00173611111 .00260416667)" d="M60 115 Q54 71 99 65 L321 30 Q368 21 377 69 L392 152 L448 150 C477 150 492 170 494 194 L500 293 Q502 337 457 340 L224 355 C196 357 178 340 176 316 L171 247 L130 253 Q87 259 78 216 Z"/>
+    </clipPath>
+    <clipPath id="model-outline" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.00173611111 .00260416667)" d="M164 145 C165 47 257 -3 344 25 C410 45 455 117 432 197 C414 246 362 252 361 303 Q360 322 367 354 L229 354 L229 322 Q229 295 203 295 L166 299 Q139 299 146 279 Q150 269 142 261 L144 248 L137 243 L140 233 L139 225 Q143 217 134 215 L135 208 Q111 204 125 190 L160 147 Z"/>
+    </clipPath>
+    <clipPath id="chat-outline" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.00173611111 .00260416667)" d="M125 218 C44 130 130 34 235 32 C311 28 365 77 375 119 C465 133 512 235 432 298 Q422 306 450 341 Q424 342 392 320 C318 355 228 323 207 257 Q183 254 160 243 Q135 265 105 266 Q124 238 125 218Z"/>
+    </clipPath>
+  </defs>
   <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3.2 6 7.4 5.9q1.4 1.2 2.8 0L20.8 6"/></symbol>
-  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2.8v12.1m-5-5.1 5 5.2 5-5.2M3.5 15v4a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.1A9.1 9.1 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/><path d="M17.4 3v5.8M14.5 5.9h5.8"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.5M12 19.7v2.5M1.8 12h2.5M19.7 12h2.5M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></symbol>
   <symbol id="school" viewBox="0 0 24 24"><path d="m1.5 8.5 10.5-5 10.5 5L12 13.6zM5.5 11v6c3.9 3.1 9.1 3.1 13 0v-6M22 9v7"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5.2A2.2 2.2 0 0 0 13.8 3H5.3A2.3 2.3 0 0 0 3 5.3v8.5A2.2 2.2 0 0 0 5.2 16"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
@@ -41,7 +69,7 @@
 <header>
   <div class="wrap bar">
     <a href="#intro" class="brand"><img alt="" width="45" height="45" src="./assets/mark.svg?v=2">Haoyang Shi</a>
-    <nav id="nav" aria-label="主导航">
+    <nav id="nav" aria-label="Main navigation">
       <a href="#intro" aria-current="location"><span lang="zh">个人简介</span><span lang="zh-Hant">個人簡介</span><span lang="en">About</span></a>
       <a href="#research"><span lang="zh">研究方向</span><span lang="zh-Hant">研究方向</span><span lang="en">Research</span></a>
       <a href="#publications"><span lang="zh">学术论文</span><span lang="zh-Hant">學術論文</span><span lang="en">Publications</span></a>
@@ -50,13 +78,17 @@
     </nav>
     <div class="utilities">
       <label class="lang"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
-        <select id="language" aria-label="选择语言">
+        <select id="language" aria-label="Select language">
+          <option value="en" selected>English</option>
           <option value="zh-CN">简体中文</option>
           <option value="zh-Hant">繁體中文</option>
-          <option value="en">English</option>
         </select>
       </label>
-      <button class="hamburger" type="button" aria-controls="nav" aria-expanded="false" aria-label="菜单"><svg class="icon"><use href="#menu"/></svg></button>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon night" aria-hidden="true"><use href="#moon"/></svg>
+        <svg class="icon day" aria-hidden="true"><use href="#sun"/></svg>
+      </button>
+      <button class="hamburger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon"><use href="#menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -73,8 +105,7 @@
         <p lang="zh"><strong>研究方向：</strong>认知控制、<span class="interest-tail">计算精神病学、</span><span class="interest-tail">生成式 AI 与心理健康。</span></p><p lang="zh-Hant"><strong>研究方向：</strong>認知控制、<span class="interest-tail">計算精神病學、</span><span class="interest-tail">生成式 AI 與心理健康。</span></p>
         <p lang="en"><strong>Research interests:</strong> cognitive control, computational psychiatry, and the relationship between generative AI use and mental health.</p>
         <div class="actions">
-          <a class="btn primary" download href="./assets/Haoyang-Shi-CV-zh.pdf?v=7" data-cv><svg class="icon"><use href="#download"/></svg><span lang="zh">下载简历</span><span lang="zh-Hant">下載履歷</span><span lang="en">Download CV</span></a>
-          <a class="btn secondary" href="mailto:s1178194425@gmail.com"><svg class="icon"><use href="#mail"/></svg><span lang="zh">发送邮件</span><span lang="zh-Hant">傳送郵件</span><span lang="en">Send email</span></a>
+          <a class="btn primary" href="mailto:s1178194425@gmail.com"><svg class="icon"><use href="#mail"/></svg><span lang="zh">发送邮件</span><span lang="zh-Hant">傳送郵件</span><span lang="en">Send email</span></a>
         </div>
       </div>
       <div class="visual" aria-hidden="true"><img alt="" width="1536" height="1024" src="./assets/cortex-paper.png" fetchpriority="high"></div>
@@ -140,7 +171,7 @@
           <div class="entries"></div>
         </section>
       </div>
-      <noscript><a href="./assets/Haoyang-Shi-CV-zh.pdf?v=7">查看论文清单 · Publications (PDF)</a></noscript>
+      <noscript>Enable JavaScript to view the list of publications.</noscript>
     </div>
   </section>
   <section class="wrap section background" id="education">
@@ -186,7 +217,7 @@
      </div>
      <div class="map-area">
        <a class="campus-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E5%8C%97%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%20%E5%85%B0%E5%B7%9E%E5%B8%82%E5%AE%89%E5%AE%81%E5%8C%BA%E5%AE%89%E5%AE%81%E4%B8%9C%E8%B7%AF967%E5%8F%B7" target="_blank" rel="noopener noreferrer">
-         <img src="./assets/nwnu-map.svg" width="500" height="248" loading="lazy" alt="">
+         <img src="./assets/nwnu-map-en.svg" width="500" height="248" loading="lazy" alt="">
          <span class="campus-label"><span lang="zh">西北师范大学</span><span lang="zh-Hant">西北師範大學</span><span lang="en">Northwest Normal University</span></span>
          <svg class="icon campus-pin"><use href="#pin"/></svg>
          <span class="maps-button"><svg class="icon"><use href="#globe"/></svg><span lang="zh">在 Google 地图中查看</span><span lang="zh-Hant">在 Google 地圖中查看</span><span lang="en">Open in Google Maps</span></span>

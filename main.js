@@ -37,7 +37,23 @@ papers.forEach((p,i)=>{
   group.querySelector(".entries").insertAdjacentHTML("beforeend",paperMarkup(p,i));
   group.querySelector(".empty-submissions")?.remove();
 });
+const themeButton = $("#theme-toggle");
+function describeTheme(){
+  const dark = root.dataset.theme === "dark";
+  const label = dark
+    ? t("切换到日间模式","Switch to light mode","切換至日間模式")
+    : t("切换到夜间模式","Switch to dark mode","切換至夜間模式");
+  themeButton.title = label;
+  themeButton.setAttribute("aria-label",label);
+  $('meta[name="theme-color"]').content = dark ? "#101a2b" : "#ffffff";
+}
+themeButton.addEventListener("click",()=>{
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  describeTheme();
+  try { localStorage.setItem("hs-theme",root.dataset.theme); } catch {}
+});
 function describeLanguage(){
+  describeTheme();
   document.title=t("史昊阳 Haoyang Shi · 科研主页","Haoyang Shi · Psychology Research","史昊陽 Haoyang Shi · 學術首頁");
   $("#language").value=root.lang;
   $$(".motif").forEach(img => {
@@ -53,7 +69,6 @@ function describeLanguage(){
   const label=t("复制邮箱","Copy email address","複製電子郵件");
   $(".copy-email").title=label;
   $(".copy-email").setAttribute("aria-label",label);
-  $$("[data-cv]").forEach(a=>a.href=t("./assets/Haoyang-Shi-CV-zh.pdf?v=7","./assets/Haoyang-Shi-CV.pdf?v=7","./assets/Haoyang-Shi-CV-zh-Hant.pdf?v=7"));
 }
 describeLanguage();
 const links=$$("nav a");
@@ -97,7 +112,6 @@ $("#language").onchange=()=>{
     url.searchParams.set("lang",root.lang);
     history.replaceState(null,"",url);
   } catch {}
-  try {localStorage.setItem("hs-language",root.lang);}catch {}
   if(current.id!=="intro") window.scrollBy({top:current.getBoundingClientRect().top-top,behavior:"instant"});
   highlight();
 };
