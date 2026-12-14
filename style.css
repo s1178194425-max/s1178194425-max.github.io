@@ -56,6 +56,8 @@ html[lang=en] .role{align-items:flex-start;font-size:1.08rem;line-height:1.5;mar
 html[lang=en] .role .icon{margin-top:.1em}
 .bio p{margin-top:22px;font-size:clamp(1.09rem,1.32vw,1.24rem);line-height:1.97;color:#34445b;max-width:28.5em;text-wrap:pretty}
 html[lang=en] .bio p{font-size:1.125rem;line-height:1.64;margin-top:17px;max-width:31em}
+.bio p strong{font-weight:600;color:var(--ink)}
+.interest-tail{white-space:nowrap}
 .actions{display:flex;gap:17px;margin-top:33px}
 .btn{font-size:1rem;min-height:50px;padding:10px 26px;border:1px solid transparent;border-radius:8px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
 .primary{background:var(--blue);color:white;box-shadow:0 4px 10px #1348b118}
