@@ -28,10 +28,8 @@ function paperMarkup(p,i) {
       <p class="journal"><em>${p.journal}</em>${p.issue}</p>
       <div class="paper-actions">
         ${link?`<a href="${link}" rel="noopener noreferrer" target="_blank">${svg("link")}DOI</a>`:""}
-        <button data-role="${i}" class="paper-action" aria-expanded="false" aria-controls="contribution-${i}">${svg("book")}${localized("我的贡献","My role","我的貢獻")}</button>
         <button data-copy="${i}">${svg("copy")}${localized("复制引用","Copy citation","複製引用")}</button>
       </div>
-      <div class="contribution" id="contribution-${i}" hidden>${localized(p.zh,p.en,p.hant)}</div>
     </div></article>`;
 }
 papers.forEach((p,i)=>{
@@ -52,7 +50,7 @@ function describeLanguage(){
   const label=t("复制邮箱","Copy email address","複製電子郵件");
   $(".copy-email").title=label;
   $(".copy-email").setAttribute("aria-label",label);
-  $$("[data-cv]").forEach(a=>a.href=t("./assets/Haoyang-Shi-CV-zh.pdf","./assets/Haoyang-Shi-CV.pdf","./assets/Haoyang-Shi-CV-zh-Hant.pdf"));
+  $$("[data-cv]").forEach(a=>a.href=t("./assets/Haoyang-Shi-CV-zh.pdf?v=5","./assets/Haoyang-Shi-CV.pdf?v=5","./assets/Haoyang-Shi-CV-zh-Hant.pdf?v=5"));
 }
 describeLanguage();
 const links=$$("nav a");
@@ -100,11 +98,6 @@ $("#language").onchange=()=>{
   if(current.id!=="intro") window.scrollBy({top:current.getBoundingClientRect().top-top,behavior:"instant"});
   highlight();
 };
-$$("[data-role]").forEach(b=>b.onclick=()=>{
-  const el=$("#"+b.getAttribute("aria-controls"));
-  b.setAttribute("aria-expanded",String(el.hidden));
-  el.hidden=!el.hidden;
-});
 let timer;
 async function copy(text,notice){
   try{await navigator.clipboard.writeText(text);}

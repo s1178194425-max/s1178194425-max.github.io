@@ -79,7 +79,7 @@ html[lang=en] h2{font-weight:600;letter-spacing:-.03em}
 .motif{width:128px;height:88px;object-fit:contain;margin:0 0 11px -5px}
 .topic h3,.timeline h3{font-size:1.36rem;line-height:1.42;font-weight:600;letter-spacing:.01em}
 html[lang=en] .topic h3{font:600 clamp(1.15rem,1.54vw,1.36rem)/1.25 var(--serif);letter-spacing:-.025em;text-wrap:balance}
-.topic p,.timeline p,.profile p,.contribution{color:var(--sub);line-height:1.86}
+.topic p,.timeline p,.profile p{color:var(--sub);line-height:1.86}
 .topic p{margin:11px 0 18px;text-wrap:pretty}
 .topic details{margin-top:auto;color:var(--accent);align-self:stretch}
 summary{cursor:pointer;list-style:none;width:fit-content;display:flex;align-items:center;gap:8px;font-size:.94rem;font-weight:600;padding-block:5px}
@@ -103,11 +103,9 @@ summary:hover{color:var(--ink)}
 .authors strong{font-weight:700;color:var(--ink)}
 .journal{margin-top:5px;color:#243d65}
 .paper-actions{display:flex;gap:23px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.paper-action,.paper-actions button,.paper-actions a{color:#2256bd;display:inline-flex;gap:6px;align-items:center;font-weight:500;font-size:.94rem;min-height:36px}
+.paper-actions button,.paper-actions a{color:#2256bd;display:inline-flex;gap:6px;align-items:center;font-weight:500;font-size:.94rem;min-height:36px}
 .paper-actions .icon{width:17px;height:17px}
 .paper-actions :is(button,a):hover,.address a:hover,.address button:hover{color:#0f316f;text-decoration:underline;text-underline-offset:.22em}
-.paper-actions .paper-action[aria-expanded=true]{color:var(--ink)}
-.contribution{border-left:2px solid #93b1ee;padding:3px 18px;margin:12px 0 3px}
 /* Education & contact */
 .background{display:grid;grid-template-columns:1.25fr 1fr;gap:8%}
 .timeline,.awards ul{list-style:none}
@@ -310,7 +308,7 @@ body.viewing{overflow:hidden}
  .paper h4{grid-row:2}
  .paper-figure{grid-row:3;margin-top:5px;gap:5px}
  .thumb{height:clamp(220px,60vw,320px)}
- .authors,.journal,.paper-actions,.contribution{margin:0}
+ .authors,.journal,.paper-actions{margin:0}
  .journal{margin-top:-5px}
  .fig-top,.fig-bottom{padding:9px 12px}
  .fig-bottom{font-size:.95rem}
